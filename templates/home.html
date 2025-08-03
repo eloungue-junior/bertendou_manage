@@ -38,7 +38,7 @@
         <li><a href="{% url 'gestion-profile' %}"> </a> </li>
         <li><a href="{% url 'cart' %}"> <i class="fa-solid fa-cart-shopping" style="color: #ced4df;"></i> MON PANIER
           </a> </li>
-          <li><a href="{% url 'menu' %}" onclick="openMenu()"> <i class="fa-solid fa-bars" style="cursor: pointer; color: #ced4df;"  ></i> MENU  </a> </li>
+          <li><a href="{% url 'menu' %}" > <i class="fa-solid fa-bars" style="cursor: pointer; color: #ced4df;"  ></i> MENU  </a> </li>
 
          
 
@@ -77,8 +77,10 @@
     
     
         function closeMenu() {
+            
             document.getElementById("sideMenu").classList.remove("open");
-            document.getElementById("overlay").style.display = "none";
+        document.getElementById("overlay").style.display = "none";
+    
         }
     </script>
 

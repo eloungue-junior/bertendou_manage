@@ -1,0 +1,24 @@
+{% extends "home.html" %}
+{% block title %}
+<h1 style="color: blue;">NOS PRODUITS DE QUALITES</h1>
+<h1 style="color: blue;">OURS HIGHT-QUALITY PRODUCTS </h1>
+<img src="../static/css/WhatsApp Image 2025-04-14 à 11.24.48_b258bd38.jpg" alt="" id="logo">
+{% endblock %}
+
+
+{% block content %}
+{% csrf_token %}
+<h1 style="color: green;"> OURS PRODUCTS </h1>
+<h1 style="color: green;"> NOS PRODUITS </h1>
+
+<div class="mt-5  gap-5  w-75" id="class">
+    {% for product in products %}
+    <div class="product-card">
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" width="80%" height="50%">
+        <h2 style="color: white;">{{ product.name }}</h2>
+        <p style="color: white;">${{ product.price }}</p>
+        <a href="{% url 'produit-detail' product.id %}" style="color: blue;"> voir plus </a>
+    </div>
+    {% endfor %}
+</div>
+{%endblock content %}

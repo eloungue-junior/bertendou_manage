@@ -1,0 +1,20 @@
+{% extends "home.html" %}
+
+{% block title %}
+<h1 style="color: blue;">MON PANIER</h1>
+{% endblock %}
+{% block content %}
+
+{% csrf_token %}
+<h1 style="color: green;"> VOTRE PANIER </h1>
+{% for item in items %}
+<p style="color: blue;">{{ item.quantity }} x {{ item.product.name }} = {{ item.quantity|floatformat:2 }} x ${{ item.product.price }}
+</p>
+<form method="post" action="{% url 'delete' item.id %}">
+    {% csrf_token %}
+    <button type="submit" style="color: black;" class="btn btn-danger">Supprimer du panier </button>
+</form>
+
+{% endfor %}
+<p style="color: white;"><strong>Total :</strong> ${{ total }}</p>
+{% endblock content %}

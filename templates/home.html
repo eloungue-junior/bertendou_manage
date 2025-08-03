@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href='{% static "css/home.css" %}'>
+  <link rel="stylesheet" href="{% static 'css/hdi.css' %}">
+  <link rel="stylesheet" href="{% static 'css/gestion.css' %}">
+  <link rel="stylesheet" href="{% static 'css/produit.css' %}">
+  <link rel="stylesheet" href="{% static 'css/cart.css' %}">
+  <link rel="stylesheet" href="{% static 'css/menu.css' %}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <title>Document</title>
+</head>
+
+<body>
+
+  <div id="bgi">
+    <div class="header">
+      {% block title %}
+      <h1 style="color: blue; font-size: 70px;"> btd_manage </h1>
+      <img src="../static/css/WhatsApp Image 2025-04-14 à 11.24.48_b258bd38.jpg" alt="" id="logo">
+      {% endblock title %}
+      <h3>{{ text }}</h3>
+      <h3>{{ age }}</h3>
+      <ul style="color: white;">
+        <li> <a href="{% url 'home-page' %}"> <i class="fa-solid fa-house" style="color: #f2f2f3;"></i> HOME </a> </li>
+        <li> <a href="{% url 'profile' %}"> <i class="fa-solid fa-circle-user" style="color: #d5d5eb;"></i> PROFILE </a>
+        </li>
+        <li><a href="{% url 'produit-page' %}"> <i class="fa-solid fa-bag-shopping" style="color: #bdbdbd;"></i>
+            PRODUCTS </a></li>
+        <li><a href="{% url 'gestion-profile' %}"> </a> </li>
+        <li><a href="{% url 'cart' %}"> <i class="fa-solid fa-cart-shopping" style="color: #ced4df;"></i> MON PANIER
+          </a> </li>
+          <li><a href="{% url 'menu' %}" onclick="openMenu()"> <i class="fa-solid fa-bars" style="cursor: pointer; color: #ced4df;"  ></i> MENU  </a> </li>
+
+         
+
+    </div>
+
+
+    <div id="bas">
+
+      {% block content %}
+
+      <h1 style="color: white;"> BIENVENUE DANS NOTRE BOUTIQUE EN LIGNE ! </h1>
+      <p style="color: white;">nous sommes ravis de vous accueillir sur notre site. découvrez une sélection unique de
+        nos produits de qualité, soigneusement choisis pour répondre à vos besoins.
+        que vous soyez à la recherche d'un indispensable ou d'un petit plaisir, vous etes au bon endroit.
+      </p>
+      <h2 style="color: white;">PROFITEZ D'UNE EXPERIENCE D'ACHAT SIMPLE, RAPIDE ET SECURISEE.</h2>
+      <h2 style="color: white;">BONNE VISITE ET BON SHOPPING !</h2>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <h1 style="color: white;"> WELCOME TO OUR ONLINE SHOP ! </h1>
+      <p style="color: white;">we are delighted to welcome you to our site. discover a unique selection of our quality
+        products, carefully chosen to meet your desires and needs. whether you're looking for a must-have or a treat,
+        you're in the right place.
+      </p>
+      <h2 style="color: white;">ENJOY A SIMPLE, FAST, AND SECURE SHOPPING EXPERIENCE.</h2>
+      <h2 style="color: white;">HAPPY BROWSING AND SHOPPING !</h2>
+
+      <script>
+        function openMenu() {
+            document.getElementById("sideMenu").classList.add("open");
+            document.getElementById("overlay").style.display = "block";
+        }
+    
+    
+        function closeMenu() {
+            document.getElementById("sideMenu").classList.remove("open");
+            document.getElementById("overlay").style.display = "none";
+        }
+    </script>
+
+      {% endblock content %}
+
+    </div>
+  </div>
+</body>
+
+</html>
